@@ -144,8 +144,8 @@
 		<td style="text-align:center; vertical-align:middle;">1</td>
 		<td style="text-align:center; vertical-align:middle;">Integrated</td>
 		<td style="text-align:center; vertical-align:middle;">1</td>
-		<td style="text-align:center; vertical-align:middle;">1</td>
-		<td style="text-align:center; vertical-align:middle;">1</td>
+		<td style="text-align:center; vertical-align:middle;">1*</td>
+		<td style="text-align:center; vertical-align:middle;">1*</td>
 		<td style="text-align:center; vertical-align:middle;">1</td>
 	</tr>
 	<tr>
@@ -159,7 +159,7 @@
 		<td style="text-align:center">Type-C</td>
 		<td style="text-align:center">N/A*</td>
 		<td style="text-align:center">N/A*</td>
-		<td style="text-align:center">Type-C</td>
+		<td style="text-align:center">N/A*</td>
 	</tr>
 	<tr>
 		<td style="vertical-align:middle;">Ethernet</td>
