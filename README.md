@@ -44,7 +44,7 @@ Product Variants
     - [GPS-](https://www.sparkfun.com/sparkfun-gnss-flex-phat-mosaic-g5-p3-im19-imu.html) - GNSS Flex pHAT w/ the mosaic-G5 P3 & IM19 GNSS Flex module
 - mosaic-X5:
   - [GPS-23088](https://www.sparkfun.com/sparkfun-triband-gnss-rtk-breakout-mosaic-x5.html) - Triband GNSS RTK Breakout - mosaic-X5
-  - [GPS-23748](https://www.sparkfun.com/sparkfun-rtk-mosaic-x5.html) - RTK mosaic-X5
+  - [SXM-E](https://www.sparkpnt.com/products/sparkpnt-sxm-e-cors) - RTK mosaic-X5
   - [GPS-24903](https://www.sparkfun.com/sparkpnt-rtk-facet-mosaic-l-band.html) - SparkPNT RTK Facet mosaic L-Band
   - Flex Modules:
     - [GPS-28138](https://www.sparkfun.com/sparkpnt-gnss-flex-module-mosaic-x5.html) - GNSS Flex module - mosaic-X5
@@ -53,7 +53,7 @@ Product Variants
     - [GPS-29889](https://www.sparkfun.com/sparkfun-gnss-flex-phat-mosaic-x5-im19-imu.html) - GNSS Flex pHAT w/ the mosaic-X5 & IM19 GNSS Flex module
 - mosaic-T:
   - [GPS-28731](https://www.sparkfun.com/sparkfun-timing-gnss-breakout-mosaic-t.html) - mosaic-T Timing GNSS Breakout
-  - [GPS-26289](https://www.sparkfun.com/sparkpnt-gnss-disciplined-oscillator.html) - GNSS Disciplined Oscillator
+  - [SXT](https://www.sparkpnt.com/products/sxt-gnssdo) - GNSS Disciplined Oscillator
 
 
 |                     | mosaic-G5 P3 | mosaic-X5 | mosaic-T |
@@ -61,7 +61,7 @@ Product Variants
 | Breakout Board      | [GPS-29208](https://www.sparkfun.com/sparkfun-allband-gnss-rtk-breakout-mosaic-g5-p3.html) | [GPS-23088](https://www.sparkfun.com/sparkfun-triband-gnss-rtk-breakout-mosaic-x5.html) | [GPS-28731](https://www.sparkfun.com/sparkfun-timing-gnss-breakout-mosaic-t.html) |
 | GNSS Flex Module         | [GPS-29209](https://www.sparkfun.com/sparkpnt-gnss-flex-module-mosaic-g5-p3.html)<br>[GPS-30384](https://www.sparkfun.com/sparkfun-gnss-flex-phat-mosaic-g5-p3.html) - pHAT Kit | [GPS-28138](https://www.sparkfun.com/sparkpnt-gnss-flex-module-mosaic-x5.html)<br>[GPS-28766](https://www.sparkfun.com/sparkfun-gnss-flex-phat-mosaic-x5.html) - pHAT Kit | N/A |
 | GNSS Flex Module w/ IM19 | [GPS-29363](https://www.sparkfun.com/sparkpnt-gnss-flex-module-mosaic-g5-p3-im19-imu.html)<br>[GPS-30546](https://www.sparkfun.com/sparkfun-gnss-flex-phat-mosaic-g5-p3-im19-imu.html) - pHAT Kit | [GPS-29457](https://www.sparkfun.com/sparkpnt-gnss-flex-module-mosaic-x5-im19-imu.html)<br>[GPS-29889](https://www.sparkfun.com/sparkfun-gnss-flex-phat-mosaic-x5-im19-imu.html) - pHAT Kit | N/A |
-| Other               | N/A | [GPS-23748](https://www.sparkfun.com/sparkfun-rtk-mosaic-x5.html) - RTK Platform<br>[GPS-24903](https://www.sparkfun.com/sparkpnt-rtk-facet-mosaic-l-band.html) - Facet | [GPS-26289](https://www.sparkfun.com/sparkpnt-gnss-disciplined-oscillator.html) - GNSSDO |
+| Other               | N/A | [SXM-E](https://www.sparkpnt.com/products/sparkpnt-sxm-e-cors) - RTK Platform<br>[GPS-24903](https://www.sparkfun.com/sparkpnt-rtk-facet-mosaic-l-band.html) - Facet | [SXT](https://www.sparkpnt.com/products/sxt-gnssdo) - GNSSDO |
 
 Version History
 ---------------
