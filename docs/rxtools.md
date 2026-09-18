@@ -255,7 +255,7 @@ Below are the instructions for manually uploading firmware to the GNSS receiver:
 1. Enter the following command to set the receiver into upgrade mode:
 
 	```
-	exeResetReceiver, Upgrade, none <CR>
+	exeResetReceiver, Upgrade, none
 	```
 
 2. Wait till the receiver outputs the string:
@@ -269,7 +269,7 @@ Below are the instructions for manually uploading firmware to the GNSS receiver:
 4. At the end of the download, the receiver automatically executes the upgrade instructions and restarts with the new firmware version. You can check the firmware version by entering the following command:
 
 	```
-	lif,Identification <CR>
+	lif,Identification
 	```
 
 
@@ -285,38 +285,57 @@ Below are the instructions for manually uploading firmware to the GNSS receiver:
 
 
 
-## Enabling L5 Signals
-Below, are instructions to configure the mosaic-G5 module to utilize the L5 band.
+## Enable GPS L5 Signals
+Below, are instructions to configure the mosaic-G5 P3 GNSS receiver to utilize the GPS-L5 band.
 
 
 
-### Signal Reception
-Below, are instructions to configure the mosaic-G5 module to receive the GNSS signals from the L5 band. However, these instructions can also be adapted for any of the supported GNSS signals, which aren't enabled by default.
+### Ignore Health Status
+Currently, the L5 frequency band from the GPS constellation is pre-operational until a sufficient monitoring capability is established. Therefore, the satellites broadcast an *"unhealthy"* operational status in their L5 signals and prevent its utilization in PVT computations. These commands disable the health masks to allow the L5 band to be tracked and utilized for PVT computations:
 
 
-!!! warning "`GPS-L5` Signal"
-	Since the GPS-L5 service is currently pre-operational and marked as *"unhealthy"*, it takes some extra configuration steps to enable the GPS-L5 frequency band and corrections.
+!!! terminal "Commands"
+	```
+	setHealthMask, Tracking, off
+	setHealthMask, PVT, off
+	```
 
 
-These commands disable the health masks to allow the L5 band to be received:
-
-- **`setHealthMask, Tracking, off`**
-- **`setHealthMask, PVT, off`**
-
-
-These commands enable the tracking and use of the L5 band signals:
-
-- **`setSignalTracking, +GPSL5`**
-- **`setSignalUsage, +GPSL5, +GPSL5`**
+!!! tip
+	Don’t forget to save the configuration to boot, if you want the configuration to persist when you cycle power.
 
 
 
-### Output L5 Corrections
-Below, are instructions for outputting RTK corrections for the GPS L5 frequency band, from the mosaic-G5.
+### Enable Signals
+Below, are commands enable the tracking and use of the signals from the GPS-L5 band in PVT solutions:
 
 
-!!! warning
-	The RTK mosaic-X5 must be configured to receive those GNSS signals *(see instructions above)*; otherwise, it won't have any data to provide the corrections with.
+!!! terminal "Commands"
+	```
+	setSignalTracking, +GPSL5
+	setSignalUsage, +GPSL5, +GPSL5
+	```
 
 
-- **`setRTCMv3Formatting, 0, +GPSL5`**
+!!! tip
+	Don’t forget to save the configuration to boot, if you want the configuration to persist when you cycle power.
+
+
+
+### Output Corrections
+Below, are the commands for outputting RTK corrections for signals from the GPS-L5 band:
+
+
+!!! terminal "Command"
+	```
+	setRTCMv3Formatting, 0, +GPSL5
+	```
+
+
+	!!! warning
+		The mosaic-G5 P3 GNSS receiver must be configured to receive those GNSS signals *(see [instructions above](#enable-signals))*; otherwise, it won't have any data to provide the corrections with.
+
+
+!!! tip
+	Don’t forget to save the configuration to boot, if you want the configuration to persist when you cycle power.
+

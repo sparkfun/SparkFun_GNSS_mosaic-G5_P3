@@ -551,6 +551,11 @@ The mosaic-G5 P3 features several peripherals and I/O pins. Some of these are br
 	</div>
 
 
+	??? example "Use Case"
+		- Users could use this signal in conjunction with the event pins to synchronize two mosaic-G5 P3 GNSS receivers with each other.
+		- Users could use this signal to create their own **Stratum 0** source for the [NTP](https://en.wikipedia.org/wiki/Network_Time_Protocol "Network Time Protocol") on a primary time server.
+
+
 === "GPIO Pins"
 	The mosaic-G5 P3 GNSS receiver features two general purpose I/O pins. These pins have a maximum output current of 16 mA and pulled-up by default. These pins are also connected to the `GPIO1` and `GPIO2` [status LEDs](#status-leds), whose function (level or LED status indicator) can be programmed with the `setGPIO1Mode` and `setGPIO2Mode` commands.
 
@@ -614,6 +619,15 @@ The mosaic-G5 P3 features several peripherals and I/O pins. Some of these are br
 
 		- There must be a minimum of 5ms between two events on the same `EVENTx` pin
 		- There must be no more than 20 events in any interval of 100ms, on all the `EVENTx` pins
+
+
+	???+ example "Use Case"
+		For example, these pins can be used in conjunction with the `PPS` output signal for time syncing.
+
+		!!! tip
+			If the **TimeSync** capability is available in your mosaic model *(see **section 3.1.1** of the [hardware manual](./assets/component_documentation/mosaic-g5_hardware_manual_v1.1.1.pdf))*, the event inputs can also be configured as a **TimeSync** source using the `setTimeSyncSource` command. When an event pin is configured as **TimeSync** source, the mosaic module expects to see a one-pulse-per-second (`1PPS`) signal on that pin. It will then synchronize its internal time base (i.e. the time at which GNSS measurements are sampled) to that `1PPS` signal. **TimeSync** is typically used in conjunction with **FreqSync** capability to fully synchronize the module internal time base with the time of an external clock.
+
+			Note that there is a delay of a few tens of nanoseconds between the `PPS` pulse at the `EVENT` pin and the module internal time base. That delay is dependent on the phase difference between the 10 MHz frequency at the `REF_I pin` and the `PPS` pulse at the `EVENT` pin. It is possible to measure this delay by synchronizing the `PPS` output pulse with the internal time base, with the `setPPSParameters,,,,RxClock` command.
 
 	</div>
 
@@ -849,6 +863,17 @@ There are other key parameters related to an antenna that can make or break the 
 		Never inject an external DC voltage into the RF connection for the GNSS antenna, as it may damage the mosaic-G5 P3 GNSS receiver. For instance, when using a splitter to distribute the antenna signal to several GNSS receivers, make sure that no more than one output of the splitter passes DC. Use [DC-blocks](https://en.wikipedia.org/wiki/DC_block) otherwise.
 
 
+!!! example
+	If the **Aux1-antenna** capability is not available on your module *(see **section 3.1.1** of the [hardware manual](./assets/component_documentation/mosaic-g5_hardware_manual_v1.1.1.pdf))*, it always operates in single-antenna mode. Otherwise, it can be configured to single-antenna mode by entering the following user commands (needs to be done only once):
+
+	1. Configure the module in single-antenna mode at the next reboot
+		- `setFrontendMode, SingleAnt`
+	1. Save the configuration in the boot configuration file
+		- `exeCopyConfigFile, Current, Boot`
+	1. Reboot
+		- `exeResetReceiver, Hard, none`
+
+
 
 ## Status LEDs
 <div class="grid" markdown>
@@ -993,3 +1018,38 @@ There are nine jumpers on the board that can be used to easily modify the hardwa
 		- `In` - Reference clock signal input
 		- `Out` - 10-MHz signal from the internal TCXO
 
+
+	???+ example "Use Case"
+		Support for an external frequency reference is not available in all mosaic-G5 models. It is dependent on the FreqSync capability *(see **section 3.1.1** of the [hardware manual](./assets/component_documentation/mosaic-g5_hardware_manual_v1.1.1.pdf))*. If enabled, the module can use its internal TCXO frequency reference, or can accept an external frequency reference, bypassing the internal TCXO.
+
+
+		With the jumpers closed, the module will run on its internal TCXO:
+
+		- `REF_I` must be connected to `REF_O`
+		- `VREF_I` must be connected to `VREF_O`
+
+
+			!!! info
+				The 10-MHz signal from the internal TCXO is available at the REF_O pin, with peak-to-peak amplitude of 1.2V.
+
+
+		To use an external frequency reference, switching between the external and internal frequency reference must occur when the module is powered off. Additionally, the following modifications are required:
+
+		- `VREF_I` must be left unconnected or tied to ground
+		- `REF_O` and `VREF_O` are not used and should be left unconnected
+		- `REF_I` accepts a 50&ohm;, 10MHz signal with the following requirements:
+
+			- Preferably a sine wave or a band-limited square wave
+			- Power: -14dBm *(min)*; +12dBm *(max)*
+			- Voltage: 0.8 to 1.7V~PP~
+			- Frequency tolerance: +/-2.5ppm
+			- Allan variance: Better than 1ppb (for &tau;=1s)
+			- Phase noise: Better than -90dBc/Hz at an offset of 10Hz
+
+
+			!!! tip
+				If a CMOS or LVTTL signal is used with long traces from the source, it is recommended to filter them at the source with an RC filter with a pole near 100 MHz.
+
+
+		!!! info
+			For more details, users can reference **Section 4.5** and **Appendix D** of the [hardware manual](./assets/component_documentation/mosaic-g5_hardware_manual_v1.1.1.pdf).
